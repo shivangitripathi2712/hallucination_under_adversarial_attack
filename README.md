@@ -1,4 +1,3 @@
-cat > README.md <<'EOF'
 # Hallucination in LLM under Adversarial Attack
 
 This repository contains an implementation for studying how adversarial prompts can trigger hallucinated responses in Large Language Models (LLMs). The project focuses on analyzing hallucination behavior under adversarial settings using models such as Vicuna-7B and LLaMA-2-7B-chat.
