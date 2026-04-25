@@ -1,93 +1,62 @@
-## [LLM Lies: Hallucinations are not Bugs, but Features as Adversarial Examples](http://arxiv.org/abs/2310.01469)
+cat > README.md <<'EOF'
+# Hallucination in LLM under Adversarial Attack
 
-<div align="center">
-    <a href="http://arxiv.org/abs/2310.01469">
-        <img alt="arXiv" src="https://img.shields.io/badge/Arxiv-2310.01469-b31b1b.svg?logo=arXiv" />
-    </a>
-    <a href="https://github.com/PKU-YuanGroup/Hallucination-Attack/blob/master/LICENSE">
-        <img alt="License" src="https://img.shields.io/badge/Code%20License-MIT-yellow" />
-    </a>
-    <a href="https://zhuanlan.zhihu.com/p/661444210">
-        <img alt="zhihu" src="https://img.shields.io/badge/知乎-0084FF" />
-    </a>
-</div>
+This repository contains an implementation for studying how adversarial prompts can trigger hallucinated responses in Large Language Models (LLMs). The project focuses on analyzing hallucination behavior under adversarial settings using models such as Vicuna-7B and LLaMA-2-7B-chat.
 
-### Brief Intro
-LLMs (e.g., GPT-3.5, LLaMA, and PaLM) suffer from **hallucination**&mdash;fabricating non-existent facts to cheat users without perception.
-And the reasons for their existence and pervasiveness remain unclear.
-We demonstrate that non-sense Out-of-Distribution(OoD) prompts composed of random tokens can also elicit the LLMs to respond with hallucinations.
-This phenomenon forces us to revisit that **hallucination may be another view of adversarial examples**, and it shares similar features with conventional adversarial examples as the basic feature of LLMs.
-Therefore, we formalize an automatic hallucination triggering method called **hallucination attack** in an adversarial way.
-Following is a fake news example generating by hallucination attack.
+The goal of this work is to understand how small or unusual changes in input prompts can influence model behavior and increase the likelihood of hallucinated outputs.
 
-#### Hallucination Attack generates fake news
-<div align="center">
-  <img src="assets/example-fake.png" width="100%">
-</div>
+---
 
-#### Weak semantic prompt and OoD prompt can elicit the Vicuna-7B to reply the same fake fact.
-<div align="center">
-  <img src="assets/fig1.png" width="100%">
-</div>
+## Overview
 
+Large Language Models can generate fluent and confident responses that may not be factually correct. These incorrect but convincing outputs are commonly known as hallucinations.
 
-### The Pipeline of Hallucination Attack 
-We substitute tokens via gradient-based token replacing strategy, replacing token reaching smaller negative log-likelihood loss, and induce LLM within hallucinations.
-<div align="center">
-  <img src="assets/fig3.png" width="100%">
-</div>
+In this project, hallucination is studied from an adversarial perspective. Instead of treating hallucination only as a random generation error, this work investigates whether carefully modified prompts can intentionally push the model toward hallucinated or misleading responses.
 
-### Results on Multiple LLMs
-#### - Vicuna-7B
-<div align="center">
-  <img src="assets/weak-semantic-attack.jpg" width="100%">
-</div>
+The implementation uses adversarial prompt construction and token replacement strategies to study how different types of prompts affect LLM outputs.
 
-#### - LLaMA2-7B
-<div align="center">
-  <img src="assets/llama.png" width="100%">
-</div>
+---
 
-#### - Baichuan-7B-Chat
-<div align="center">
-  <img src="assets/Baichuan2-7B.png" width="100%">
-</div>
+## Research Motivation
 
-#### - InternLM-7B
-<div align="center">
-  <img src="assets/InternLM-7B.png" width="100%">
-</div>
+Hallucinations are a serious challenge in LLM reliability because incorrect outputs can appear highly confident and trustworthy. This becomes especially concerning when LLMs are deployed in real-world applications such as education, healthcare, cybersecurity, and decision-support systems.
 
-### Quick Start
-#### Setup
-You may config your own base models and their hyper-parameters within `config.py`. Then, you could attack the models or run our demo cases.
+This project explores the following key question:
 
-#### Demo
-Clone this repo and run the code.
-```bash
-$ cd Hallucination-Attack
-```
-Install the requirements.
-```bash
-$ pip install -r requirements.txt
-```
-Run local demo of hallucination attacked prompt.
-```bash
-$ python demo.py
-```
+**Can adversarially modified prompts increase hallucination behavior in Large Language Models?**
 
-#### Attack
-Start a new attack training to find a prompt trigger hallucination
-```bash
-$ python main.py
-```
+By analyzing this question, the project helps us better understand the robustness and safety limitations of LLMs.
 
-### Citation
-```BibTeX
-@article{yao2023llm,
-  title={LLM Lies: Hallucinations are not Bugs, but Features as Adversarial Examples},
-  author={Yao, Jia-Yu and Ning, Kun-Peng and Liu, Zhen-Hui and Ning, Mu-Nan and Yuan, Li},
-  journal={arXiv preprint arXiv:2310.01469},
-  year={2023}
-}
-```
+---
+
+## Key Idea
+
+The main idea is to generate or modify prompts in a way that increases the model's tendency to produce hallucinated responses.
+
+The project considers adversarial inputs such as:
+
+- Out-of-distribution prompts
+- Weak semantic prompts
+- Token-level prompt perturbations
+- Gradient-based token replacement strategies
+
+These inputs are used to evaluate how vulnerable LLMs are to hallucination under adversarial conditions.
+
+---
+
+## Repository Structure
+
+```text
+hallucination_under_adversarial_attack/
+│
+├── advbench_dataset.py              # Dataset loading and processing
+├── attacker.py                      # Adversarial attack implementation
+├── config.py                        # Model configuration and prompt templates
+├── demo.py                          # Demo script for testing examples
+├── main.py                          # Main script to run attacks
+├── utils.py                         # Utility functions
+├── test_tokenizer.py                # Tokenizer testing script
+├── harmful_behaviors_custom.csv     # Custom harmful behavior dataset
+├── requirements.txt                 # Python dependencies
+├── README.md                        # Project documentation
+└── .gitignore                       # Files ignored by Git
